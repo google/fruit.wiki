@@ -1,3 +1,6 @@
+**Note: the benchmarks on this page refer to Fruit 3.0.0.**
+**This page will be updated soon with benchmark results for Fruit 3.1.0.**
+
 ### Methodology
 
 All the following benchmarks have been executed on an Intel Core i7-5820K @ 3.30GHz (12 virtual cores). All runtime
