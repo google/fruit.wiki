@@ -13,7 +13,7 @@ The supported compiler/STL/OS combinations are:
 *   MinGW's GCC 5.0.0 or later on Windows
 *   Clang 3.5 or later using stdlibc++ (GCC's STL) on Linux
 *   Clang 3.5 or later using libc++ on Linux and OS X
-*   MSVC 2017 or later on Windows
+*   MSVC 2015 or later on Windows
 
 That said, any C++11-compliant compiler should work on any platform.
 
@@ -71,7 +71,21 @@ To configure for installation in a specific directory, e.g. `/usr`:
 
 The above instructions are the simplest to get started, but out-of-source builds are also supported.
 
-#### With MSVC, on Windows
+#### With MSVC 2015, on Windows
+
+Example commands to configure and build:
+
+    cmake -DCMAKE_BUILD_TYPE=Release -DBOOST_DIR=C:\boost\boost_1_62_0 .
+    msbuild ALL_BUILD.vcxproj
+
+Or if you don't want to use Boost:
+
+    cmake -DCMAKE_BUILD_TYPE=Release -DFRUIT_USES_BOOST=False .
+    msbuild ALL_BUILD.vcxproj
+
+The above instructions are the simplest to get started, but out-of-source builds are also supported.
+
+#### With MSVC 2017, on Windows
 
 You can import Fruit in Visual Studio (2017 and later) as a CMake project. You need to set the relevant CMake flags in
 the `CMakeSettings.json` file that Visual Studio will create.
@@ -111,7 +125,6 @@ You can now run CMake within Visual Studio (from the menu: CMake -> Cache -> Gen
 
 For more information (e.g. how to run Fruit tests in MSVC) see the
 [CONTRIBUTING.md](https://github.com/google/fruit/blob/master/CONTRIBUTING.md) file.
-
 
 #### With Bazel, on Linux
 
