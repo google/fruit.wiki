@@ -1,6 +1,6 @@
 ### Methodology
 
-All the following benchmarks have been executed on an AMD Ryzen Threadripper 1950X @ 3.4GHz (16 virtual cores). All runtime
+All the following benchmarks have been executed on an AMD Ryzen Threadripper 1950X @3.4GHz (16 virtual cores). All runtime
 benchmarks below are single-threaded (Fruit is not multithreaded, even though it's reentrant and thread-safe), so the
 number of cores doesn't matter for the runtime performance benchmarks (while it does matter for the compile-time
 benchmark).
