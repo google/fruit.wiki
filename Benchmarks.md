@@ -1,9 +1,6 @@
-**Note: the benchmarks on this page refer to Fruit 3.0.0.**
-**This page will be updated soon with benchmark results for Fruit 3.1.0.**
-
 ### Methodology
 
-All the following benchmarks have been executed on an Intel Core i7-5820K @ 3.30GHz (12 virtual cores). All runtime
+All the following benchmarks have been executed on an AMD Ryzen Threadripper 1950X @ 3.4GHz (16 virtual cores). All runtime
 benchmarks below are single-threaded (Fruit is not multithreaded, even though it's reentrant and thread-safe), so the
 number of cores doesn't matter for the runtime performance benchmarks (while it does matter for the compile-time
 benchmark).
@@ -30,10 +27,10 @@ calling the various `get*Component` functions), to inject the root class of the 
 injecting all the other ones too, as dependencies) and finally the time to destroy the injector (which involves
 destroying all injected objects).
 
-| Full injection time | 100 classes | 1000 classes              |
-|---------------------|-------------|---------------------------|
-|         Clang 4.0.0 |    81-84 us | 2000-2100 us (2.0-2.1 ms) |
-|           GCC 7.0.1 |    69-71 us |          1800 us (1.8 ms) |
+| Full injection time | 100 classes | 1000 classes |
+|---------------------|-------------|--------------|
+|         Clang 5.0.0 |       64 μs | 1400-1500 μs |
+|           GCC 7.2.0 |    55-56 μs | 1300-1400 μs |
 
 #### Injection time when using NormalizedComponent
 
@@ -43,10 +40,10 @@ it should be used.
 This is the time required to create a `NormalizedComponent` from a component function (including collecting bindings by
 calling the various `get*Component` functions). 
 
-| Fruit normalization time | 100 classes | 1000 classes     |
-|--------------------------|-------------|------------------|
-|              Clang 4.0.0 |    80-82 us | 2000 us (2 ms)   |
-|                GCC 7.0.1 |    62-65 us | 1800 us (1.8 ms) |
+| Fruit normalization time | 100 classes | 1000 classes |
+|--------------------------|-------------|--------------|
+|              Clang 5.0.0 |    60-61 μs |      1400 μs |
+|                GCC 7.2.0 |    52-53 μs | 1200-1300 μs |
 
 And this is the time required to create an `Injector` from the `NormalizedComponent`, to inject the root class of the
 dependency graph (which involves injecting all the other ones too, as dependencies) and finally the time to destroy the
@@ -54,8 +51,8 @@ injector (which involves destroying all injected objects).
 
 | Per-injector time | 100 classes | 1000 classes |
 |-------------------|-------------|--------------|
-|       Clang 4.0.0 |  2.1-2.4 us |     94-95 us |
-|         GCC 7.0.1 |    2-2.1 us |        96 us |
+|       Clang 5.0.0 |  2.8-2.9 μs |       100 μs |
+|         GCC 7.2.0 |        3 μs |       100 μs |
 
 Here we assume that all classes need to be injected. However, in a real example we would use Fruit `Provider`s to only
 inject the classes that are actually needed, so the time will be much lower. You can see an example of how to do that in
@@ -71,11 +68,8 @@ table of the "Per-injector time" (if you're using `NormalizedComponent`).
 
 | New/delete time | 100 classes | 1000 classes |
 |-----------------|-------------|--------------|
-|     Clang 4.0.0 |      2.6 us |        45 us |
-|       GCC 7.0.1 |  2.7-2.8 us |        37 us |
-
-Note that in the 100 classes case, Fruit manages to be faster than raw new/delete when using `NormalizedComponent`. This
-is thanks to Fruit's custom allocation strategy.
+|     Clang 5.0.0 |        2 μs |        24 μs |
+|       GCC 7.2.0 |        2 μs |     22-23 μs |
 
 The above per-injector results are impressively low considering that Fruit has to traverse the graph of dependencies
 while new/delete "just" have to find some empty spots in memory.
@@ -95,8 +89,8 @@ run in parallel so the number of cores of the CPU in use (6 physical, 12 virtual
 
 | Fruit compile time | 100 classes | 1000 classes |
 |--------------------|-------------|--------------|
-|        Clang 4.0.0 |        17 s |        160 s |
-|          GCC 7.0.1 |        16 s |        150 s |
+|        Clang 5.0.0 |       6.4 s |         61 s |
+|          GCC 7.2.0 |   6.3-6.4 s |         60 s |
 
 Note that this is the full compile time, not just the overhead of using Fruit; compiling and linking 1000 classes
 that do not use Fruit takes a non-trivial amount of time too.
@@ -108,5 +102,5 @@ described above. If executable size is a concern, it can be reduced further by d
 
 | Executable size (stripped) | 100 classes | 1000 classes |
 |----------------------------|-------------|--------------|
-|                Clang 4.0.0 |    0.381 MB |      3.62 MB |
-|                  GCC 7.0.1 |    0.401 MB |      3.91 MB |
+|                Clang 5.0.0 |    0.391 MB |      3.72 MB |
+|                  GCC 7.2.0 |     0.41 MB |      3.91 MB |
