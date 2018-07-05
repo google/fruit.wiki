@@ -39,6 +39,11 @@ After following the instructions there, to install the headers (necessary to com
 *   For *Ubuntu, Debian: install the `fruit-dev` package.
 *   For Arch: nothing to do, the headers are already installed.
 
+Then you can compile code using Fruit by:
+
+* Adding `target_link_libraries(your_binary_name fruit)` to your `CMakeLists.txt` file (if you use CMake)
+* Adding `-lfruit` to your clang++/g++ invocation (otherwise)
+
 I will write packages or build files for other distributions on request. Or if you write one, please send it to me and I
 will publish it here.
 
