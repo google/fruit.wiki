@@ -174,6 +174,7 @@ This results in a component that looks like this:
 Note that `KeyValueStorageComponent` has been replaced by `FakeKeyValueStorageComponent`. In this case
 `KeyValueStorageComponent` was installed only once and directly by `getCachedGreeterComponent`, however
 `replace().with()` also work with components installed at any level of nesting and any number of times.
+
 However, `replace().with()` must be before the `install()` in `getMainComponent`, otherwise Fruit will report the wrong
 order as a run-time error.
 
