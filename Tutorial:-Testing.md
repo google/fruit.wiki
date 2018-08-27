@@ -1,5 +1,6 @@
 
-In this chapter of the tutorial we will see how to test code using Fruit, using component replacements.
+In this chapter of the tutorial we will see how to test code using Fruit, using
+[component replacements](quick-reference#component-replacements).
 
 The full source is available in [examples/testing](https://github.com/google/fruit/tree/master/examples/testing).
 

@@ -19,7 +19,8 @@ first.
 * [Eager injection](#eager-injection)
 * [Lazy injection](#lazy-injection)
 * [Templated and parametrized components](#templated-and-parametrized-components)
-
+* [Installing multiple components with a pack-expansion expression](#installing-multiple-components-with-a-pack-expansion-expression)
+* [Component replacements](#component-replacements)
 
 ## Constructor injection
 
@@ -1005,3 +1006,144 @@ When parameterizing them, however, there are some constraints on the argument ty
 Note that this only applies to the arguments of the function, not the types declared by the returned `Component`. In the
 example above, this means that `bool` must satisfy these requirements (and it does), but `FooInterface`, `NewFooImpl`
 and `OldFooImpl` don't need to.
+
+## Installing multiple components with a pack-expansion expression
+
+Fruit has a `installComponentFunctions()` that helps install multiple components created using a template pack-expansion
+expression.
+
+This is a very niche feature, it's only useful within a templated `get*Component` function that has a variadic
+argument. So most users will never need/use this.
+ 
+Given a templated `get*Component` function:
+
+```
+template <typename T>
+fruit::Component<T> getDefaultConstructorComponent() {
+    return fruit::createComponent()
+        .registerConstructor<T()>();
+}
+```
+
+We can install `getDefaultConstructorComponent` for multiple different `T`s at once, as follows:
+
+```
+template <typename... Ts>
+fruit::Component<Ts...> getDefaultConstructorsComponent() {
+    return fruit::createComponent()
+        .installComponentFunctions(
+            fruit::componentFunction(getDefaultConstructorComponent<Ts>)...);
+}
+```
+
+Note that we need to wrap each `get*Component` function in `fruit::componentFunction`. This is to allow
+passing arguments to the `get*Component` functions if desired (see the previous section for more details).
+
+## Component replacements
+
+In some cases (notably in tests) we want to install a component but without some of the components that it
+installs (directly or indirectly). Component replacements allow to specify these substitutions so that you don't need to
+split the component or create a modified copy of the component function hierarchy.
+
+For example, if you have these components:
+
+```
+fruit::Component<MyDependency> getDependencyComponent() {...}
+fruit::Component<Foo> getFooComponent() {
+    return fruit::createComponent()
+        .install(getDependencyComponent)
+        .bind<Foo, FooImpl>();
+}
+fruit::Component<Bar> getBarComponent() {
+    return fruit::createComponent()
+        .install(getFooComponent)
+        .bind<Bar, BarImpl>();
+}
+```
+
+When you test `Bar`, you might want to replace `getDependencyComponent` with a component that binds a fake
+MyDependency:
+
+```
+fruit::Component<MyDependency> getFakeDependencyComponent() {...}
+```
+
+To do so, you can define a component like:
+
+```
+fruit::Component<Bar> getBarComponentWithFakeDependency() {
+    return fruit::createComponent()
+        .replace(getDependencyComponent).with(getFakeDependencyComponent)
+        .install(getBarComponent);
+}
+```
+
+This component is equivalent to:
+
+```
+fruit::Component<Bar> getBarComponentWithFakeDependency() {
+    return fruit::createComponent()
+        .install(getFakeDependencyComponent)
+        .bind<Foo, FooImpl>()
+        .bind<Bar, BarImpl>();
+}
+```
+
+However this way you don't need to duplicate the bindings for `Foo` and `Bar`, and you don't even need to include them
+in the translation unit (i.e., cc/cpp file) that defines `getBarComponentWithFakeDependency()`.
+In codebases with many layers, this can save a lot of duplication.
+Note that the `.replace(...).with(...)` must appear *before* installing the component to which it's applied to;
+e.g., in the example above note how we install `getBarComponent` after the replacement in
+`getBarComponentWithFakeDependency`.
+If you add a replacement after the replaced component has been installed, Fruit will report an error at run-time.
+In the example above, the replaced and replacement component functions had no arguments, however it's also possible
+to replace component functions with args. The arguments of the replaced and replacement component functions are
+independent; for example `.replace(getDependencyComponentWithArgs, 15).with(myFakeComponentWithNoArgs)` is allowed
+and it would replace all `install(getDependencyComponentWithArgs, 15)` calls with `install(myFakeComponentWithNoArgs)`.
+The component types returned by the replaced and replacement components must be the same. For example, this is NOT
+allowed:
+
+```
+fruit::Component<MyDependency, SomethingElse> getFakeDependencyComponentWithSomethingElse() {...}
+fruit::Component<Bar> getBarComponentWithFakeDependency() {
+    return fruit::createComponent()
+        .replace(getDependencyComponent).with(getFakeDependencyComponentWithSomethingElse) // error!
+        .install(getBarComponent);
+}
+```
+
+But replacing a replaced component is allowed:
+
+```
+fruit::Component<MyDependency> getOtherFakeDependencyComponent() {...}
+fruit::Component<Bar> getBarComponentWithOtherFakeDependency() {
+    return fruit::createComponent()
+        // The two replacements can appear in any order, but they must both be before the install().
+        .replace(getFakeDependencyComponent).with(getOtherFakeDependencyComponent)
+        .replace(getDependencyComponent).with(getFakeDependencyComponent)
+        .install(getBarComponent);
+}
+```
+
+Of course this is a simple example, in the real world the replacements and the install would probably come from
+other components.
+And note that you can also replace components that define replacements, for example:
+
+```
+fruit::Component<> getFakeDependencyReplacementComponent() {
+    return fruit::createComponent()
+        .replace(getDependencyComponent).with(getFakeDependencyComponentWithSomethingElse);
+}
+fruit::Component<...> getComponent() {
+    return fruit::createComponent()
+        .replace(getFakeDependencyReplacementComponent).with(...)
+        .install(...);
+}
+```
+
+Replacements are only installed if the replaced component is installed, otherwise they are ignored.
+In the first example above, if `getFooComponent` didn't install `getDependencyComponent`, when a test creates an
+injector for `getBarComponentWithFakeDependency` it would not install `getFakeDependencyComponent`.
+
+For a more complete example, see the [Testing](https://github.com/google/fruit/wiki/tutorial:-testing) chapter of the
+tutorial.
