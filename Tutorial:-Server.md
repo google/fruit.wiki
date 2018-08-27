@@ -365,11 +365,5 @@ a handler, we need to recompile the new handler and `request_dispatcher.cpp` (th
 still don't need to recompile the server nor the other handlers, as there's no dependency from `main.cpp` and
 `server.cpp` to the handlers, not even to their header files.
 
-This concludes the tutorial. Now you should be able to use Fruit effectively.
-
-For more details on each feature of Fruit, see the [Quick reference](quick-reference) or the [FAQ](faq). If something is
-still unclear, don't hesitate to [send me an email](mailto:poletti.marco@gmail.com).
-
-<p align="center">
-    <img src="http://i.imgur.com/ivPsCbg.jpg" />
-</p>
+In the [next part of the tutorial](https://github.com/google/fruit/wiki/tutorial:-testing) we'll learn how
+to test code using Fruit.

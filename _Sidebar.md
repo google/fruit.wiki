@@ -10,3 +10,4 @@
     * [Errors](https://github.com/google/fruit/wiki/tutorial:-errors)
     * [Assisted injection](https://github.com/google/fruit/wiki/tutorial:-assisted-injection)
     * [Server](https://github.com/google/fruit/wiki/tutorial:-server)
+    * [Testing](https://github.com/google/fruit/wiki/tutorial:-testing)
