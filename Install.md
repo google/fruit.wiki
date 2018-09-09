@@ -27,17 +27,14 @@ If you find any other compiler/platform where Fruit doesn't work, feel free to
 
 ### Prebuilt packages
 
-Prebuilt packages for Fedora, openSUSE, Ubuntu, Debian and various other distributions are available. These packages are
-built using GCC, and **they may not work if you want to compile your project with Clang or other compilers**. In that
+Prebuilt packages for Fedora, openSUSE, Ubuntu, Debian and various other distributions are available. These
+packages are built using GCC, and they will also work with any recent version of Clang.
+
+They may not work with other compilers, or with non-default compile options though. In that
 case, see the section below on how to compile Fruit manually.
 
 **[Choose your distribution here](http://software.opensuse.org/download.html?project=home%3Apoletti_marco&package=libfruit)**
-
-After following the instructions there, to install the headers (necessary to compile programs that use Fruit):
-
-*   For Fedora, openSUSE, RHEL, CentOS, SLE: install the `libfruit-devel` package.
-*   For *Ubuntu, Debian: install the `fruit-dev` package.
-*   For Arch: nothing to do, the headers are already installed.
+(add the repository or use the one-click install if available; don't download individual deb/rpm files since Fruit is split in 2 packages in most distributions)
 
 Then you can compile code using Fruit by:
 
