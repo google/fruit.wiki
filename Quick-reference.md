@@ -597,9 +597,13 @@ In both cases, the constructor definition (in case the constructor is defined ou
 need to wrap the types in any way; this is obvious when using the `Inject` typedef, but less obvious when using the
 `ASSISTED()` macro.
 
-The `INJECT()` macro (and the equivalent Inject typedef) can also be used to inject factories in the special case when
-there are 0 assisted arguments; in this case they will bind a type of the form
-`std::function<std::unique_ptr<MyClass>()>` consistently with the cases with >0 assisted arguments.
+If you would like to inject a factory but do not need to supply any additional assisted arguments, you can create a component that supplies a std::function<std::unique_ptr<MyClass>()> by just binding the implementation, for example:
+
+    using MyClassFactory = std::function<std::unique_ptr<MyClass>();
+    
+    fruit::Component<MyClassFactory> getMyClassFactoryComponent() {
+      return fruit::createComponent().bind<MyClass, MyClassImpl>();
+    }
 
 ## Type of a component, components with requirements and automatic bindings
 
