@@ -440,7 +440,7 @@ Example use:
     };
 
 Note that the `ANNOTATED` macro is only meant to be used within `INJECT`. Everywhere else you should write
-`fruit::Assisted<>` instead, both to define bindings that use annotated injection and to use them.
+`fruit::Annotated<...>` instead, both to define bindings that use annotated injection and to use them.
 
 Fruit supports annotated types instead of plain types everywhere it would make sense to use them (e.g. you can use
 `ASSISTED` and `ANNOTATED` parameters in the same constructor, you can use an annotated type in `bindInstance`).
