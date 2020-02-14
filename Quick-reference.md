@@ -518,7 +518,7 @@ Example factory binding:
     };
     
     Component<std::function<std::unique_ptr<MyClass>(int)>> getMyClassComponent() {
-        fruit::createComponent()
+        return fruit::createComponent()
             ... // Bind Foo
             .registerFactory<std::unique_ptr<MyClass>(Foo*, fruit::Assisted<int>)>(
                [](Foo* foo, int n) {
