@@ -395,6 +395,12 @@ It's also possible to bind constant values, however they then need to be marked 
             .bindInstance(foo);
     }
 
+The caller of `bindInstance` must ensure that the provided reference is valid for the entire lifetime of the component and of any components or injectors that install this component. Note that `bindInstance` does not create a copy of the parameter.
+
+Unlike other injected objects Fruit will not take ownership of the object passed to `bindInstance`, so it won't destroy that object. The typical use-case is to pass a static variable or an object constructed in `main` (or similar) that outlives all injectors in the program.
+
+Similar to other Fruit APIs, you can use `bindInstance` to bind an annotated value: the syntax is `.bindInstance<fruit::Annotated<MyAnnotation, MyType>>(value)`.
+
 ## Annotated injection
 
 There are cases when several implementation types might have the same "natural interface" they implement, except that
