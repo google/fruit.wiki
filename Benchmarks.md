@@ -85,7 +85,7 @@ at compile time too.
 
 This benchmark measures the time to compile and link the example codebase of 100/1000 classes described above, with each
 pair of interface+class defined in a pair of `.h` and `.cpp` files. Unlike the run-time benchmarks, these compilations
-run in parallel so the number of cores of the CPU in use (6 physical, 12 virtual) is relevant.
+run in parallel so the number of cores of the CPU in use (16 physical, 32 virtual) is relevant.
 
 | Fruit compile time | 100 classes | 1000 classes |
 |--------------------|-------------|--------------|
