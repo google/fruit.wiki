@@ -133,3 +133,16 @@ For more information (e.g. how to run Fruit tests in MSVC) see the
 Building with [Bazel](http://bazel.io) is also supported. You should import the `fruit/extras/bazel_root` directory,
 not the Fruit root. See the [CONTRIBUTING.md](https://github.com/google/fruit/blob/master/CONTRIBUTING.md) file
 for more details.
+
+#### With vcpkg, on Windows [not ufficially supported]
+
+```
+git clone https://github.com/Microsoft/vcpkg.git
+cd vcpkg
+./bootstrap-vcpkg.sh
+./vcpkg integrate install
+vcpkg install fruit
+```
+
+The vcpkg configuration is maintained by Microsoft and other contributors, but not by the maintainers of Fruit.
+If the version is out of date, please [create an issue or pull request](https://github.com/Microsoft/vcpkg) on the vcpkg repository, not in Fruit itself.
