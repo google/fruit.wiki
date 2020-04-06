@@ -3,7 +3,7 @@
 All the following benchmarks have been executed on an AMD Ryzen Threadripper 1950X @3.4GHz (32 virtual cores), on a machine with 32 GB RAM. All runtime
 benchmarks below are single-threaded (Fruit is not multithreaded, even though it's reentrant and thread-safe), so the
 number of cores doesn't matter for the runtime performance benchmarks. But it does matter for the compile-time
-benchmark).
+benchmarks.
 
 The following compiler options were used: `-std=c++11 -O2 -DNDEBUG`.
 
