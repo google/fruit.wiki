@@ -4,7 +4,7 @@ All the following benchmarks have been executed on an AMD Ryzen Threadripper 195
 number of cores doesn't matter for the runtime performance benchmarks. But it does matter for the compile-time
 benchmarks.
 
-The following compiler options were used: `-std=c++11 -O2 -DNDEBUG`. Benchmarks involving Boost.DI used `-std=c++14` instead, since Boost.DI doesn't support C++11.
+The following compiler options were used: `-std=c++11 -O2 -DNDEBUG`. Benchmarks involving Boost.DI used `-std=c++14` instead, since Boost.DI requires at least C++14.
 
 The benchmarks were executed on Kubuntu Linux 19.10 and the following compilers:
 * Clang 10.0.0
