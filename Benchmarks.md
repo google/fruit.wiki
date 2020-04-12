@@ -6,7 +6,7 @@ benchmarks.
 
 The following compiler options were used: `-std=c++11 -O2 -DNDEBUG`. Benchmarks involving Boost.DI used `-std=c++14` instead, since Boost.DI requires at least C++14.
 
-The benchmarks were executed on Kubuntu Linux 19.10 and the following compilers:
+The benchmarks were executed on Kubuntu Linux 19.10 with the following compilers:
 * Clang 10.0.0
 * GCC 9.2.1
 
