@@ -19,7 +19,7 @@ Each benchmark is repeated at least 3 times, and then again until one of the fol
 When you see e.g. 5.3 in a result it means the confidence interval [5.3, 5.3] (i.e., both bounds rounded to that number, when keeping only 2 significant digits of precision).
 Proper confidence intervals are written as e.g. 5.2-5.5, meaning the confidence interval [5.2, 5.5].
 
-All benchmarks try to simulate what happens in a dummy codebase using dependency injection, to give an overall idea (as opposed as synthetic benchmarks, where a large % difference might be misleading because that part is only a small % of the total run/compile time).
+All benchmarks try to simulate what happens in a dummy codebase using dependency injection, to give an overall idea (as opposed to synthetic benchmarks, where a large % difference might be misleading because that part is only a small % of the total run/compile time).
 
 The dummy codebases are defined as follows: 10% of the classes have no dependencies, and 90% have 10 dependencies each (i.e. each of them needed 10 instances of other objects from the injector to be constructed).
 When not otherwise specified, there are also interfaces (i.e. pure virtual base classes) for all injected classes.
