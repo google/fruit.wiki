@@ -134,7 +134,9 @@ Building with [Bazel](http://bazel.io) is also supported. You should import the 
 not the Fruit root. See the [CONTRIBUTING.md](https://github.com/google/fruit/blob/master/CONTRIBUTING.md) file
 for more details.
 
-#### With vcpkg, on Windows [not ufficially supported]
+Building Fruit with Bazel on Windows (with MSVC) doesn't currently work, this is tracked in [issue 122](https://github.com/google/fruit/issues/122).
+
+#### With vcpkg, on Windows [not officially supported]
 
 ```
 git clone https://github.com/Microsoft/vcpkg.git
