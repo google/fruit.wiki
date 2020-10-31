@@ -115,9 +115,7 @@ inside the class instead, with the constructor signature. The two examples in th
             : writer(writer) {
         }
     
-        typedef GreeterImpl(Writer*) Inject;
-        // Or:
-        // using Inject = GreeterImpl(Writer*);
+        using Inject = GreeterImpl(Writer*);
     
         // ...
     };
@@ -130,9 +128,7 @@ inside the class instead, with the constructor signature. The two examples in th
     public:
         StdoutWriter() = default; // Optional if no other constructors are defined
     
-        typedef StdoutWriter() Inject;
-        // Or:
-        // using Inject = StdoutWriter();
+        using Inject = StdoutWriter();
     
         // ...
     };
@@ -147,9 +143,7 @@ And these are two examples that couldn't be written using the `INJECT()` macro:
     public:
         StdoutWriter(const char* line_terminator = "\n");
     
-        typedef StdoutWriter() Inject;
-        // Or:
-        // using Inject = StdoutWriter();
+        using Inject = StdoutWriter();
     
         // ...
     };
@@ -173,9 +167,7 @@ And these are two examples that couldn't be written using the `INJECT()` macro:
             : writer(writer.get()) {
         }
     
-        typedef GreeterImpl(Writer*) Inject;
-        // Or:
-        // using Inject = GreeterImpl(Writer*);
+        using Inject = GreeterImpl(Writer*);
     
         // ...
     };
